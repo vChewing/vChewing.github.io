@@ -28,7 +28,7 @@ permalink: /techdocs/WhitePaper-vChewing-Trigram-Architecture-261112.html
 
 本文所述的三元圖 (trigram) 架構屬唯音。凡提及酷音之處皆為對照，並會明寫「酷音」；凡引用酷音社群之文件（例如〈新酷音輸入法架構更新提案〉，2026-11-12 版）亦同。
 
-> 在需要使用純中文的表述環境下，敝專案以 `三元圖` 代稱 `trigram`、以 `複元圖` 代稱 `ngram`。
+> 在需要使用純中文的表述環境下，敝專案以 `單元圖` 代稱 `unigram`、以 `雙元圖` 代稱 `bigram`、以 `三元圖` 代稱 `trigram`、以 `複元圖` 代稱 `ngram`。
 
 ### 詞頻是策展參數，不是樣本頻次
 
