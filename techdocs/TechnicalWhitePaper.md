@@ -135,7 +135,7 @@ CIN 模組 | 不具備 | 支援 CIN2（v2.7）標準 | 小麥注音團隊另有 
 按鍵訊號承載單位 | KeyHandlerInput | NSEvent及其私有功能拓展<br />以及其對等克隆體 KBEvent Struct | 唯音利用 NSEvent / KBEvent 的 characters ignoring modifiers 參數塞入狀態上下文情境描述用中繼資料。
 組字引擎 | Gramambular 2 (C++)<br />by Lukhnos Liu<br />2026-02-02（PR#777）為止採 DAG-Relax 組字算法；之後被 Chiahong 換成 DAG-DP（Viterbi 動態規劃）。 | Homa (Swift)<br />by Shiki Suen<br />2025 年 10 月改採 DAG-DP 算法（前身 Megrez 3.9.x 曾用 Dijkstra）；2026 年 4 月升級為 Homa，內建候選輪替、上下文鞏固與感知觀測 API。 | Homa 擁有包括對就地加詞功能要用到的標記游標的管理等獨特功能。DAG-DP 算法無須 Vertex Topological 排序。
 注音並擊引擎 | Formosa::Mandarin (C++)<br />by Lukhnos Liu | Tekkon (Swift)<br />支援更多注音排列與拼音種類 | 均無允許使用者自行設計注音排列之能力 。
-詞庫管理模組 | Objective-C++ & C++<br />ParselessLM<br />採 TXT 格式的原廠辭典 | Swift<br />採 VanguardTrie.TextMapTrie 格式的原廠辭典<br />使用者片語辭典採 txt 格式 |
+詞庫管理模組 | Objective-C++ & C++<br />ParselessLM<br />採 TXT 格式的原廠辭典 | Swift<br />採 VanguardTrie.TextMapTrie 格式的原廠核心辭典<br />使用者片語辭典採 txt 格式 |
 態械引擎 | 多型別狀態策略設計模式<br />無專有內部資料型別 | 單結構狀態策略設計模式<br />有專有內部資料型別 | 雙方的開發習慣不同、導致各自的取捨不同。
 併發模型 | `InputState` 為 `NSObject` 類別樹、帶可變 UI 資料，無法直接 `Sendable`；state/handler 層無 `@MainActor` 模型 | 以 `@MainActor` 為主；`IMEState`／`IMEStateData` 為 struct，但 `IMEState` 內含 `CandidateNode`（open class），故非 `Sendable`；`KBEvent` 為 struct | 唯音有明確的 `@MainActor` 併發模型；小麥的 state/handler 層尚未建立對應模型（官方 controller 層已開始加 `@MainActor`，但 `InputState`／`KeyHandler` 未動）。
 資料截取日期 | 2026-09-22 | 2026-12-02 | 小麥注音側依 v3.1.1、唯音側依 v5.1.2 更新
