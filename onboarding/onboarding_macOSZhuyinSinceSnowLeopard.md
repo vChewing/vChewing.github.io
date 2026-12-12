@@ -1,6 +1,6 @@
 ---
 parent: 新手上路
-sort: 11
+sort: 12
 has_toc: true
 permalink: /manual/onboarding_macOSZhuyinSinceSnowLeopard.html
 ---

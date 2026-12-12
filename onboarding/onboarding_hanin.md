@@ -1,6 +1,6 @@
 ---
 parent: 新手上路
-sort: 7
+sort: 8
 has_toc: true
 permalink: /manual/onboarding_hanin.html
 ---

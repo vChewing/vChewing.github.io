@@ -1,6 +1,6 @@
 ---
 parent: 新手上路
-sort: 3
+sort: 4
 has_toc: true
 permalink: /manual/onboarding_ov.html
 ---

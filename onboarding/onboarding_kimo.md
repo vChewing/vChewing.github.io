@@ -1,6 +1,6 @@
 ---
 parent: 新手上路
-sort: 6
+sort: 7
 has_toc: true
 permalink: /manual/onboarding_kimo.html
 ---
