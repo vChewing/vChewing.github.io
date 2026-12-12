@@ -1,6 +1,6 @@
 ---
 parent: 新手上路
-sort: 2
+sort: 3
 has_toc: true
 permalink: /manual/onboarding_pinyinsimp.html
 ---

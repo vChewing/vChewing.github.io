@@ -1,6 +1,6 @@
 ---
 parent: 新手上路
-sort: 5
+sort: 6
 has_toc: true
 permalink: /manual/onboarding_array30.html
 ---
