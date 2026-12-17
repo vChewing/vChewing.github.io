@@ -13,7 +13,7 @@ hide_breadcrumbs: true
 
 | 下載地點 | 更新履歷 | 程式碼倉庫 | 版本＆日期 |
 |----|----|----|----|
-| [GitHub](https://github.com/vChewing/vChewing-macOS/releases)<br >[Gitee](https://gitee.com/vChewing/vChewing-macOS/releases) | [GitHub](https://github.com/vChewing/vChewing-macOS/wiki/%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B7)<br >[敝站](./ReleaseNotes.md) | [GitHub](https://github.com/vChewing/vChewing-macOS/), [Gitee](https://gitee.com/vChewing/vChewing-macOS/),<br />[Homebrew Cask](https://github.com/windwords/homebrew-vchewing) | 5.1.5 GM<br />(Dec 11, 2026) |
+| [GitHub](https://github.com/vChewing/vChewing-macOS/releases)<br >[Gitee](https://gitee.com/vChewing/vChewing-macOS/releases) | [GitHub](https://github.com/vChewing/vChewing-macOS/wiki/%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B7)<br >[敝站](./ReleaseNotes.md) | [GitHub](https://github.com/vChewing/vChewing-macOS/), [Gitee](https://gitee.com/vChewing/vChewing-macOS/),<br />[Homebrew Cask](https://github.com/windwords/homebrew-vchewing) | 5.1.6 GM<br />(Dec 17, 2026) |
 
 > 嫌偏好設定選項太多？試試「[配置助手](./assistant/)」，只需要最少四步就可以搞定輸入法配置。
 
@@ -24,6 +24,7 @@ hide_breadcrumbs: true
 
 部分近期主打更新內容概要：
 
+- [5.1.6] 修復了注音中英混打的 Shift 標點誤判故障與在動態排列下的組音失敗之故障；更新提醒可延後一週，允許藉由辭典設定停用對原廠辭典的 MMAP 載入特性。
 - [5.1.5] 減少了與核心辭典有關的記憶體佔用。AppKit 版偏好設定視窗效能改良與 UI 美術改良（亦減少記憶體佔用）。
 - [5.1.3] 修復了以退格鍵刪除已選定詞語的第一個字時、其餘各字喪失鞏固狀態（退回自動組句）的故障；並使日期時間詞不再停在先前的時刻、辭典來源的切換即刻生效。
 - [5.1.2] 修復了同時在多個 App 之間打字時、部分 App 的按鍵突然全部失靈的故障；並大幅加快外部辭典的載入與狂打時選字窗的反應。
