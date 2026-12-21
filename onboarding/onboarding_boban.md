@@ -6,7 +6,7 @@ permalink: /manual/onboarding_boban.html
 ---
 # 寫給ㄅ半的使用者
 
-> 本文對應至少唯音輸入法 5.1.6 版。
+> 本文對應至少唯音輸入法 5.2.0 版。
 
 **本文章節：**
 
