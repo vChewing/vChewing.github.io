@@ -4,11 +4,11 @@ sort: 5
 has_toc: true
 permalink: /TechnicalWhitePaper-AIWritten.html
 ---
-# 與小麥對比的技術白皮書-機器稿 (v5.2.0)
+# 與小麥對比的技術白皮書-機器稿 (v5.2.1)
 
-# 唯音 v5.2.0 與小麥注音 v3.1.1：技術白皮書（重構版）
+# 唯音 v5.2.1 與小麥注音 v3.1.1：技術白皮書（重構版）
 
-> 資料截取日期：2026-12-22。小麥注音側依 v3.1.1（2026-09 版）、唯音側依 v5.2.0（2026-12-22 發行）整理。除非另行註明，以下內容係依本倉庫與 `mcbopomofo`、`vChewing-macOS` 專案主分支（main）狀態整理。
+> 資料截取日期：2026-12-22。小麥注音側依 v3.1.1（2026-09 版）、唯音側依 v5.2.1（2026-12-22 發行）整理。除非另行註明，以下內容係依本倉庫與 `mcbopomofo`、`vChewing-macOS` 專案主分支（main）狀態整理。
 
 > **比較範圍（2026-11-17 增註）：** 本文小麥注音側以官方主倉庫 `openvanilla/McBopomofo` 的正式發行版為準（v3.1.1）；fork、未合併 PR 與實驗分支不列入正文，僅在「附錄：非主倉庫的 Swift 化實驗」一節追蹤。完整說明見手工稿的「比較範圍」註。
 
@@ -125,6 +125,7 @@ permalink: /TechnicalWhitePaper-AIWritten.html
 - **2026-10-14 — 4.9.0**：新增雙拼（Dualpin）打字支援（自家「Arimitsu」雙拼轉譯模組，以有序兩碼鎖定唯一漢語拼音讀音）與可自行定義方案之「雙拼方案編輯器」，官網另提供現成的方案 JSON 資料；修復漸退記憶模組之記憶量失控（打字越久越遲鈍）與「已汰除／已淡出之記憶於下次啟動復活」兩樁故障；成功施加聲調覆寫時，於工具提示末尾追註此時已施加的新聲調。
 - **2026-10-15 — 4.9.1**：雙拼尚未配對成碼時遇到非碼鍵之處理比照全拼；敲入不可能開啟任何碼之首鍵時當場示警並丟棄；客體端組字區不再先清空再重建；選字窗在螢幕底端時之位置避讓更準確；修復浮動組字窗與 Mozilla 軟體部分輸入框之相容性缺陷。
 - **2026-10-21 — 4.9.2**：修復 Shift 鍵偶發切換不了中英、事後按鍵仍以英文原樣送出之故障（打字會話副本改由至多四份之會話池按輸入控制器配發，並於每次事件把該副本之客體指回當下客體）；修復注音狂打模式下刪除未完成讀音時漢語拼音工具提示殘留之故障。
+- **2026-12-22 — 5.2.1**：新增第三個內建雙拼方案「首道雙拼」；自訂雙拼方案定義檔新增 `nullOnset.explicit` 逐音節零聲母表，方案編輯器新增「逐音節指定（特殊零聲母）」政策與「首道雙拼」範本；官網另提供「首右雙拼」「首文雙拼」可匯入方案；例行語彙與複元圖資料更新。
 - **2026-12-22 — 5.2.0**：新增 DOTF 組句重排特性：可自備 manifest 與模型檔案；由組句引擎先給出評分最高的數條組句候選（N-best），再由 DOTF 模型依游標前文重新評分、選出最自然的組句；唯音不內建或下載模型，也不經網路傳送資料，預設關閉。新增獨立「DOTF 設定」分頁與本工作階段診斷窗；修復 AppKit 版偏好設定之介面語言選單選取與 macOS 10.9 自繪控制項（含候選字鍵下拉輸入框）之偏好寫回；例行語彙與複元圖資料更新。
 - **2026-12-17 — 5.1.6**：修復注音中英混打時，動態排列（倚天26、酷音大千26、許氏、星光、劉氏）無法正常組字之現象（動態排列引擎內部的跨槽補正被混打層誤判為亂序而拒收，如倚天26敲「檔案」得「檔mk」）；修復混打緩衝非空時 Shift 標點鍵被當成中文標點之現象（如敲 `abc` 後按 Shift+2 本欲得 `abc@`，卻先遞交 `abc` 再插入全形「＠」）；AppKit 版偏好設定之真偽值開關（Toggle）改以與輸入法相同之偏好儲存後端寫入；軟體更新提醒新增「將下次自動提醒延後一週」；辭典設定頁新增「以 MMAP 讀取核心辭典」開關（預設開啟）；例行語彙與複元圖資料更新。
 - **2026-12-11 — 5.1.5**：AppKit 版偏好設定亦改為只建當下分頁（開窗 612–659 → 54–58 ms，首輪 106 ms；macOS 27、Apple M4 實測），10.9 之偏好列改以 frame 手排（鍵盤頁之視圖數 686，M4 為 204；分頁切換約 1 s → 約 400 ms）；Aqua 紀念版之側欄改為垂直漸層底色、選取列改粗體帶投影、修正選取列圖示被填白，10.9 之按鈕、開關與區塊方框改以系統美術檔之實際像素重建（預設鈕亦脈動）；就地加詞與控頻之成功提示附記詞與讀音；外部 TextMap 辭典之索引改住檔案映射區域（footprint 20.92 → 3.95 MB、malloc 15.02 → 0.09 MB）；安裝程式標題之版本行改取內嵌 IME 者；例行語彙與複元圖資料更新。
@@ -149,7 +150,7 @@ permalink: /TechnicalWhitePaper-AIWritten.html
 | 專案 | 主要語言 | 核心維運者 | 目標系統 | 授權 | 定位 |
 | -- | -- | -- | -- | -- | -- |
 | 小麥注音 (McBopomofo) 3.1.1 | Objective-C++, C++17/20, Swift | OpenVanilla 核心團隊 | macOS 13+ | MIT | Formosa::Gramambular2／Formosa::Mandarin 實作、強調穩健與開源協作 |
-| 唯音 (vChewing) 5.2.0 | Swift 5.9+, 極少量 ObjC | Shiki Suen 等 | 主流版 macOS 12+；Aqua 紀念版支援 10.9 | MulanPSL-2.0（先鋒引擎模組群採 LGPLv3） | Swift 原生化注音輸入法、專注安全與模組擴展 |
+| 唯音 (vChewing) 5.2.1 | Swift 5.9+, 極少量 ObjC | Shiki Suen 等 | 主流版 macOS 12+；Aqua 紀念版支援 10.9 | MulanPSL-2.0（先鋒引擎模組群採 LGPLv3） | Swift 原生化注音輸入法、專注安全與模組擴展 |
 
 ### 名詞釐清（摘要）
 
@@ -162,7 +163,7 @@ permalink: /TechnicalWhitePaper-AIWritten.html
 
 ### 模組對照（概要）
 
-| 面向 | 小麥注音 3.1.1 | 唯音 5.2.0 | 來源參考 |
+| 面向 | 小麥注音 3.1.1 | 唯音 5.2.1 | 來源參考 |
 | -- | -- | -- | -- |
 | 輸入訊號 | `KeyHandler` (Objective-C++) + `KeyHandlerInput` (Swift struct) | `InputHandler` (Swift) 直接擴展 `NSEvent` / `KBEvent` | `mcbopomofo/Source/KeyHandler.mm`；`vChewing_OSNeutral_LibVanguard/Sources/LibVanguard/InputHandler/InputHandler_Handle*.swift` |
 | 態械 | `InputState` 類別階層（NSObject） | `IMEState` / `IMEStateData` 單一 struct + protocol | `mcbopomofo/Source/InputState.swift`；`vChewing_OSNeutral_LibVanguard/Sources/LibVanguard/Session/IMEState.swift` |
@@ -220,11 +221,11 @@ v5.2.0 起，唯音新增 DOTF（Decoder-only transformer）組句重排特性�
 
 ## 功能矩陣（節選）
 
-| 功能 | 小麥注音 3.1.1 | 唯音 5.2.0 | 備註 |
+| 功能 | 小麥注音 3.1.1 | 唯音 5.2.1 | 備註 |
 | -- | -- | -- | -- |
 | DOTF 組句重排 | ✖️ | ✅（5.2.0+）可自備模型與 manifest，將組句引擎給出的數條高分組句候選交由 DOTF 依前文重新評分、擇優；預設關閉 | 只重排組句候選；不內建或下載模型，不經網路傳送資料 |
 | 注音排列 | 大千傳統、倚天傳統、IBM、許氏、倚天 26 | 上述＋神通、精業、偽精業、酷音大千 26、星光、劉氏 | 唯音動態排列可因模式調整鍵位 |
-| 拼音 | 單一漢語拼音模式（第 6 種鍵盤排列，聲調以數字 1–5 標記，未提供說明文件） | 漢語、國音二式、華羅、耶魯、通用、韋氏；並擊提示拼音；狂打連續組句（拼音側 4.6.3+、注音側 4.8.6+）並支援簡拼整詞（4.7.0+）；雙拼（4.9.0+，能以自訂方案 JSON 擴充） |  |
+| 拼音 | 單一漢語拼音模式（第 6 種鍵盤排列，聲調以數字 1–5 標記，未提供說明文件） | 漢語、國音二式、華羅、耶魯、通用、韋氏；並擊提示拼音；狂打連續組句（拼音側 4.6.3+、注音側 4.8.6+）並支援簡拼整詞（4.7.0+）；雙拼（4.9.0+；5.2.1 起內建微軟、GB/T 34947-2017、首道三案，能以自訂方案 JSON 擴充） |  |
 | CIN 表格 | ✖️ | ✅（磁帶模式支援 CIN2 v2.7） |  |
 | Emoji 組態 | 原廠 Emoji，無獨立詞頻 | 專屬使用者 Emoji 辭典 + 開關 |  |
 | 羅馬數字輸入 | ✅（2.9.4+ Ctrl+\\）三種風格：ASCII 小寫、Unicode 大寫、Unicode 小寫 | ✅（4.1.0+ Shift+Cmd+R）1-3999 範圍，Unicode 大小寫 & ASCII 大小寫 | 兩者的實作方式與各自在輸入法當中的集成方式各異，用以呼叫該功能的方法也不一樣。 |
@@ -252,7 +253,7 @@ v5.2.0 起，唯音新增 DOTF（Decoder-only transformer）組句重排特性�
 
 這是兩者之間一項結構性的差異：**小麥注音沒有對應物**。
 
-| 面向 | 小麥注音 3.1.1 | 唯音 5.2.0 |
+| 面向 | 小麥注音 3.1.1 | 唯音 5.2.1 |
 | -- | -- | -- |
 | 新手配置嚮導 | 無 | 「唯音輸入法配置助手」：內建之網頁式分支問卷，最少四頁即可產生一組現成配置 |
 | 設定的可攜性 | 依賴系統偏好檔，未提供交換格式 | 偏好設定可整份匯出／匯入為 JSON；助手產出的「配置包」為該格式之超集 |
@@ -328,11 +329,12 @@ v5.2.0 起，唯音新增 DOTF（Decoder-only transformer）組句重排特性�
 
 ## 建議引用格式
 
-- APA：vChewing 專案團隊（2026）。《唯音輸入法技術白皮書（重構版）》版本 5.2.0。取自 https://vchewing.github.io/TechnicalWhitePaper-AIWritten.html
-- MLA：vChewing Project Team. *vChewing Input Method Technical Whitepaper (Rewritten)*. Version 5.2.0, 2026. Web. https://vchewing.github.io/TechnicalWhitePaper-AIWritten.html
-- Chicago：vChewing Project Team. 2026. *vChewing Input Method Technical Whitepaper (Rewritten)*. Version 5.2.0. Accessed YYYY-MM-DD. https://vchewing.github.io/TechnicalWhitePaper-AIWritten.html
+- APA：vChewing 專案團隊（2026）。《唯音輸入法技術白皮書（重構版）》版本 5.2.1。取自 https://vchewing.github.io/TechnicalWhitePaper-AIWritten.html
+- MLA：vChewing Project Team. *vChewing Input Method Technical Whitepaper (Rewritten)*. Version 5.2.1, 2026. Web. https://vchewing.github.io/TechnicalWhitePaper-AIWritten.html
+- Chicago：vChewing Project Team. 2026. *vChewing Input Method Technical Whitepaper (Rewritten)*. Version 5.2.1. Accessed YYYY-MM-DD. https://vchewing.github.io/TechnicalWhitePaper-AIWritten.html
 
 ## 版本註記
 
+- 2026-12-22：5.2.1 新增首道雙拼與 `nullOnset.explicit`；同步正文版本標記與引用。
 - 2026-11-17：新增「比較範圍」註與「非主倉庫的 Swift 化實驗」附錄；正文的官方對照未變。
-- 本白皮書為 `TechnicalWhitePaper.md` 的重構版，以資訊架構重整、聚焦關鍵差異與安全模型。原始文檔保留作為歷史背景與細部敘述參考。適用版本：vChewing 5.2.0；小麥注音側對照 v3.1.1（2026-09 版）。
+- 本白皮書為 `TechnicalWhitePaper.md` 的重構版，以資訊架構重整、聚焦關鍵差異與安全模型。原始文檔保留作為歷史背景與細部敘述參考。適用版本：vChewing 5.2.1；小麥注音側對照 v3.1.1（2026-09 版）。

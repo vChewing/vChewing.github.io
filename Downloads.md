@@ -13,7 +13,7 @@ hide_breadcrumbs: true
 
 | 下載地點 | 更新履歷 | 程式碼倉庫 | 版本＆日期 |
 |----|----|----|----|
-| [GitHub](https://github.com/vChewing/vChewing-macOS/releases)<br >[Gitee](https://gitee.com/vChewing/vChewing-macOS/releases) | [GitHub](https://github.com/vChewing/vChewing-macOS/wiki/%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B7)<br >[敝站](./ReleaseNotes.md) | [GitHub](https://github.com/vChewing/vChewing-macOS/), [Gitee](https://gitee.com/vChewing/vChewing-macOS/),<br />[Homebrew Cask](https://github.com/windwords/homebrew-vchewing) | 5.2.0 GM<br />(Dec 22, 2026) |
+| [GitHub](https://github.com/vChewing/vChewing-macOS/releases)<br >[Gitee](https://gitee.com/vChewing/vChewing-macOS/releases) | [GitHub](https://github.com/vChewing/vChewing-macOS/wiki/%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B7)<br >[敝站](./ReleaseNotes.md) | [GitHub](https://github.com/vChewing/vChewing-macOS/), [Gitee](https://gitee.com/vChewing/vChewing-macOS/),<br />[Homebrew Cask](https://github.com/windwords/homebrew-vchewing) | 5.2.1 GM<br />(Dec 22, 2026) |
 
 > 嫌偏好設定選項太多？試試「[配置助手](./assistant/)」，只需要最少四步就可以搞定輸入法配置。
 
@@ -24,6 +24,7 @@ hide_breadcrumbs: true
 
 部分近期主打更新內容概要：
 
+- [5.2.1] 新增第三個內建雙拼方案「首道雙拼」；自訂雙拼方案現在可以逐音節表指定特殊零聲母。
 - [5.2.0] 新增可由使用者自備模型檔案的 DOTF 組句重排能力：由組句引擎先給出評分最高的數條組句結果，再由外部 DOTF 模型依游標前文重新評分、選出最自然的那句；亦修復 AppKit 版偏好設定之介面語言選單與 macOS 10.9 自繪控制項的寫回故障。
 - [5.1.6] 修復了注音中英混打的 Shift 標點誤判故障與在動態排列下的組音失敗之故障；更新提醒可延後一週，允許藉由辭典設定停用對原廠辭典的 MMAP 載入特性。
 - [5.1.5] 減少了與核心辭典有關的記憶體佔用。AppKit 版偏好設定視窗效能改良與 UI 美術改良（亦減少記憶體佔用）。
