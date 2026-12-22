@@ -9,7 +9,7 @@ permalink: /Dualpin_Schema.html
 
 本文說明唯音輸入法（vChewing）「雙拼」功能所使用之方案定義檔（Dualpin Schema）之格式標準。定義檔本身收錄於本倉庫之 [`valueadd/dualpin-schema-files/`](https://github.com/vChewing/vChewing.github.io/tree/main/valueadd/dualpin-schema-files) 目錄（[**點此前往下載頁面**](https://github.com/vChewing/vChewing.github.io/tree/main/valueadd/dualpin-schema-files)），該目錄並附有可直接用於驗證之 JSON Schema。
 
-- 唯音**內建**之雙拼方案只有兩個：**GB/T 34947-2017** 與**微軟雙拼**。
+- 唯音**內建**之雙拼方案有三個：**GB/T 34947-2017**、**微軟雙拼**與**首道雙拼**。
 - 其餘方案一律不內建，改由使用者自行下載該目錄之定義檔，於唯音之偏好設定匯入。
 - 定義檔是一種純 JSON 資料檔：沒有程式碼、沒有巨集、不會連網、不會被執行。匯入時唯音會先校驗，**錯誤（E 系列）即拒收，警告（W 系列）僅提示**。
 
@@ -24,6 +24,8 @@ permalink: /Dualpin_Schema.html
 | `vChewing_dualpin_ZiranChou_Schema.json` | 周志農自然雙拼（`dualPin.ZiranChou`） | 周志農，1988 |
 | `vChewing_dualpin_Xiaohe_Schema.json` | 小鶴雙拼（`dualPin.Xiaohe`） | 何海峰，2009 |
 | `vChewing_dualpin_Sitong_Schema.json` | 四通雙拼（`dualPin.Sitong`） | 四通打字機，1985 前後 |
+| `vChewing_dualpin_Shouyou_Schema.json` | 首右雙拼（`dualPin.Shouyou`） | 首右輸入法，2026 |
+| `vChewing_dualpin_Shouwen_Schema.json` | 首文雙拼（`dualPin.Shouwen`） | 首右輸入法（首右系列），2026 |
 | `vChewing_dualpin_Schema.schema.json` | ——（格式規範，非方案） | 本專案 |
 
 各檔之權利狀態與收錄理由，見文末〈收錄政策、出處與授權〉。
@@ -80,7 +82,7 @@ permalink: /Dualpin_Schema.html
 
 ### `rawID`
 
-方案之唯一識別名，須為反向域名形：由 `.` 分隔、每段以拉丁字母開頭、可含拉丁字母數字與 `-`，例如 `dualPin.SmartABC`。不得為空、不得與另一個方案（含唯音內建之 `dualPin.Microsoft`、`dualPin.GBT17`）相衝。
+方案之唯一識別名，須為反向域名形：由 `.` 分隔、每段以拉丁字母開頭、可含拉丁字母數字與 `-`，例如 `dualPin.SmartABC`。不得為空、不得與另一個方案（含唯音內建之 `dualPin.Microsoft`、`dualPin.GBT17`、`dualPin.Shoudao`）相衝。
 
 ### `rawTitle`
 
@@ -109,13 +111,14 @@ permalink: /Dualpin_Schema.html
 
 ### `nullOnset`
 
-零聲母（沒有聲母）之音節如何起首，三種寫法：
+零聲母（沒有聲母）之音節如何起首，四種寫法：
 
 | 寫法 | 語意 |
 | --- | --- |
 | `"finalInitial"` | 以尾綴鍵之首字元為起首鍵。 |
 | `"finalInitialOrVerbatimDigraph"` | 尾綴恰為二字元時**原樣**輸出；否則取首字元。 |
 | 單一鍵，如 `"o"` | 一律以該鍵為起首鍵（等價之寫法為 `{"fixedKey": "o"}`）。 |
+| `{"explicit": {"a": "aa", "ang": "aj", …}}` | **逐音節明列**零聲母音節之完整二鍵碼；鍵為零聲母詞幹、值為其二鍵碼。首右雙拼、首文雙拼等非前三族之方案使用此形。 |
 
 ### `keyInterception`
 
@@ -173,7 +176,7 @@ DIPE 係 Dualpin-Incompatible Pinyin Expression 之縮寫：該拼式存在於�
 - 不計入覆蓋率，僅記於校驗報告之 `ignoredStems`；
 - 不影響匯入——匯入與否只看有無 E 系列錯誤。
 
-零聲母政策不改變此事：DIPE 之判斷早於零聲母政策，故採 `finalInitial` 或 `finalInitialOrVerbatimDigraph` 之方案亦不會因而讓 `eh` 得碼。七份已發布之方案因此一律為「得碼 425／受校驗 426」（受校驗之清單含 DIPE 在內），`eh` 一律歸 `ignoredStems`。
+零聲母政策不改變此事：DIPE 之判斷早於零聲母政策，故採 `finalInitial`、`finalInitialOrVerbatimDigraph` 或 `explicit` 之方案亦不會因而讓 `eh` 得碼。既有七份發布之方案皆為「得碼 425／受校驗 426」（受校驗之清單含 DIPE 在內）；首右與首文因原表未定義 `lvan` 而列於 `acknowledgedUnreachable`，得碼 424／受校驗 426（並發 W1）。`eh` 一律歸 `ignoredStems`。
 
 **不要把 DIPE 詞幹列入 `acknowledgedUnreachable`。** 該欄位之語意是「可表達而刻意不表達」，而引擎在讀取該欄位之前即已略過 DIPE 詞幹；寫了不但不會有任何效果，還會誤導後續之維護者（含審閱此類定義檔之工具與人員）。
 
@@ -185,7 +188,7 @@ DIPE 清單之增修屬引擎之事，定義檔無法自行宣告。其認定之
 2. 若 `overrides` 明列該詞幹，逕取其碼。
 3. 否則以 `initials` 之鍵作**前綴**匹配，取**最長**者（故 `zh`／`ch`／`sh` 勝過其單鍵）。
 4. 剩餘部分以 `finals` **全等**查表（不採後綴吞噬）。
-5. 有聲母者：聲母鍵 ＋ 尾綴鍵。無聲母者：依 `nullOnset` 政策起首（見上），再接著尾綴鍵。
+5. 有聲母者：聲母鍵 ＋ 尾綴鍵。無聲母者：依 `nullOnset` 政策起首（見上），再接著尾綴鍵；若為 `.explicit` 則直接取該音節明列之完整二鍵碼。
 6. 碼長恆為 **2 鍵**。
 7. DIPE（雙拼不可表達之拼音表示式，現行僅 `eh`）於取碼前即被靜默略過，不列 E3、不列 W1，見前文〈DIPE〉。
 
@@ -194,7 +197,7 @@ DIPE 清單之增修屬引擎之事，定義檔無法自行宣告。其認定之
 定義檔**不載**「可用鍵」清單，唯音會自行推算：
 
 1. 先取兩表之全部值（即各鍵）。
-2. 再依 `nullOnset` 政策補上可能用到之鍵：`{"fixedKey": "o"}` 補 `o`；`"finalInitial"` 補兩表鍵之首字元；`"finalInitialOrVerbatimDigraph"` 除首字元外，尾綴恰二字元者再補其二字元。
+2. 再依 `nullOnset` 政策補上可能用到之鍵：`{"fixedKey": "o"}` 補 `o`；`"finalInitial"` 補兩表鍵之首字元；`"finalInitialOrVerbatimDigraph"` 除首字元外，尾綴恰二字元者再補其二字元；`{"explicit": {…}}` 則補全部明列碼所用之字元。
 
 若某個鍵在兩表中出現、卻未被任何碼用到，唯音會發 W5，提醒您檢查方案。
 
@@ -229,7 +232,7 @@ JSON Schema 能規範欄位之存在、型別、格式與字元集；以下規�
 | E5 | 別名碼與其他詞幹之主碼相撞。 |
 | E6 | `keyInterception` 所列之鍵不在可用鍵內。 |
 | E7 | `rawTitle` 為空或全為空白。 |
-| E8 | `overrides` 之碼長不是 2。 |
+| E8 | `overrides`（及 `nullOnset.explicit`）之碼長不是 2。 |
 | E9 | `rawID` 為空、非反向域名形，或與既有方案相衝。 |
 
 **警告（W 系列）——僅提示，不影響匯入：**
@@ -257,12 +260,14 @@ JSON Schema 能規範欄位之存在、型別、格式與字元集；以下規�
 | `vChewing_dualpin_ZiranChou_Schema.json` | 周志農（1988；1994 年軟體著作權登記） | 版權明確，作者同意免費授權；相關專利申請視為撤回。 |
 | `vChewing_dualpin_Xiaohe_Schema.json` | 何海峰（2009） | 作者提供愛好者免費下載使用，但不得用於商業目的。 |
 | `vChewing_dualpin_Sitong_Schema.json` | 四通打字機（1985 前後） | 權利人歸屬不清；微軟亦曾表示無法取得合法授權。 |
+| `vChewing_dualpin_Shouyou_Schema.json` | 首右輸入法（2026，<https://sysrf.cn/shuangpin.html>） | 首右輸入法作者公開之鍵位方案；本目錄僅作可匯入定義檔收錄，不內建。 |
+| `vChewing_dualpin_Shouwen_Schema.json` | 首右輸入法（2026，<https://sysrf.cn/shouwen.html>） | 首右系列之方案；本目錄僅作可匯入定義檔收錄，不內建。 |
 
 鍵位對照表本身是操作方法／資料事實層面之資訊；惟本專案尊重各權利人之意願。**若您是權利人或其代理人，認為此處之收錄不妥，請於本倉庫開一個 issue，我們會即刻移除對應檔案。**
 
 其中四通雙拼之權利狀態最不明確：其鍵位見於四通打字機之鍵盤刻印，著作權利之歸屬與繼受情況均無從查證。本目錄收錄該檔純為鍵位對照之便，使用者請自行斟酌是否取用。
 
-唯音**內建**之兩個方案為 GB/T 34947-2017（推薦性官標，其技術方案無權利人）與微軟雙拼（源自自然碼，1994 年授權微軟），故無需自行匯入。
+唯音**內建**之三個方案為 GB/T 34947-2017（推薦性官標，其技術方案無權利人）、微軟雙拼（源自自然碼，1994 年授權微軟）與首道雙拼（已獲明確授權集成），故無需自行匯入。
 
 ## 貢獻
 

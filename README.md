@@ -54,7 +54,7 @@ hide_breadcrumbs: true
 <card markdown="block">
 <card_title>任何雙拼輸入法</card_title>
 
-唯音輸入法支援雙拼輸入，內建微軟雙拼方案與 GB/T 關標雙拼方案，亦允許使用者讀入諸如小鶴雙拼等單獨的雙拼配置檔案。詳見《[寫給雙拼使用者](./onboarding/onboarding_dualpin.md)》。
+唯音輸入法支援雙拼輸入，內建微軟雙拼、GB/T 34947-2017 與首道雙拼三種方案，亦允許使用者讀入諸如小鶴雙拼、首右雙拼、首文雙拼等單獨的雙拼配置檔案。詳見《[寫給雙拼使用者](./onboarding/onboarding_dualpin.md)》。
 
 ![雙拼輸入法](./assets/Cards_TypingStyleSupported_Dualpin.gif)
 

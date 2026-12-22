@@ -17,7 +17,7 @@
     "rawID": {
       "type": "string",
       "pattern": "^[A-Za-z][A-Za-z0-9-]*(\\.[A-Za-z][A-Za-z0-9-]*)+$",
-      "description": "方案之唯一識別名，須為反向域名形（例如 dualPin.SmartABC）。不得為空、不得與唯音內建之 dualPin.Microsoft 或 dualPin.GBT17 相同，亦不得與已載入之方案相衝（引擎之 E9）。"
+      "description": "方案之唯一識別名，須為反向域名形（例如 dualPin.SmartABC）。不得為空、不得與唯音內建之 dualPin.Microsoft、dualPin.GBT17 或 dualPin.Shoudao 相同，亦不得與已載入之方案相衝（引擎之 E9）。"
     },
     "rawTitle": {
       "type": "string",
@@ -72,9 +72,26 @@
               "$ref": "#/$defs/key"
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["explicit"],
+          "properties": {
+            "explicit": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "$ref": "#/$defs/pinyinFragment"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/code"
+              }
+            }
+          }
         }
       ],
-      "description": "零聲母政策，必填。'finalInitial'：以尾綴之首字元為鍵；'finalInitialOrVerbatimDigraph'：尾綴恰為二字元時原樣輸出，否則取首字元；單一鍵（如 'o'）：一律以該鍵起首。亦可寫作 {\"fixedKey\": \"o\"}。"
+      "description": "零聲母政策，必填。'finalInitial'：以尾綴之首字元為鍵；'finalInitialOrVerbatimDigraph'：尾綴恰為二字元時原樣輸出，否則取首字元；單一鍵（如 'o'）：一律以該鍵起首。亦可寫作 {\"fixedKey\": \"o\"}。{\"explicit\": {…}}：逐音節明列零聲母音節之完整二鍵碼（如首右雙拼之 ang→ag、首文雙拼之 ang→aj）。"
     },
     "keyInterception": {
       "anyOf": [
