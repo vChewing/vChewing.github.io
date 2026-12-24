@@ -13,7 +13,7 @@ hide_breadcrumbs: true
 
 | 下載地點 | 更新履歷 | 程式碼倉庫 | 版本＆日期 |
 |----|----|----|----|
-| [GitHub](https://github.com/vChewing/vChewing-macOS/releases)<br >[Gitee](https://gitee.com/vChewing/vChewing-macOS/releases) | [GitHub](https://github.com/vChewing/vChewing-macOS/wiki/%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B7)<br >[敝站](./ReleaseNotes.md) | [GitHub](https://github.com/vChewing/vChewing-macOS/), [Gitee](https://gitee.com/vChewing/vChewing-macOS/),<br />[Homebrew Cask](https://github.com/windwords/homebrew-vchewing) | 5.2.2 GM<br />(Dec 24, 2026) |
+| [GitHub](https://github.com/vChewing/vChewing-macOS/releases)<br >[Gitee](https://gitee.com/vChewing/vChewing-macOS/releases) | [GitHub](https://github.com/vChewing/vChewing-macOS/wiki/%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B7)<br >[敝站](./ReleaseNotes.md) | [GitHub](https://github.com/vChewing/vChewing-macOS/), [Gitee](https://gitee.com/vChewing/vChewing-macOS/),<br />[Homebrew Cask](https://github.com/windwords/homebrew-vchewing) | 5.2.3 GM<br />(Dec 25, 2026) |
 
 > 嫌偏好設定選項太多？試試「[配置助手](./assistant/)」，只需要最少四步就可以搞定輸入法配置。
 
@@ -24,6 +24,7 @@ hide_breadcrumbs: true
 
 部分近期主打更新內容概要：
 
+- [5.2.3] 修復了狂打模式下 DOTF 組句重排追加新鍵時可能把尾端鎖成錯詞的故障，以及部分客體 App 的內文組字區因重複派送去重而與輸入法狀態脫鉤的故障。
 - [5.2.2] 緊急修復了狂打模式下 DOTF 組句重排與浮動組字窗（PCB）組字區溢出的相關故障；雙拼編輯器體驗大改良、可編輯自訂雙拼方案定義檔的全部欄位。
 - [5.2.1] 新增第三個內建雙拼方案「首道雙拼」；自訂雙拼方案現在可以逐音節表指定特殊零聲母。
 - [5.2.0] 新增可由使用者自備模型檔案的 DOTF 組句重排能力：由組句引擎先給出評分最高的數條組句結果，再由外部 DOTF 模型依游標前文重新評分、選出最自然的那句；亦修復 AppKit 版偏好設定之介面語言選單與 macOS 10.9 自繪控制項的寫回故障。
