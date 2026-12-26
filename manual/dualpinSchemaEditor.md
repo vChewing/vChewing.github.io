@@ -7,7 +7,7 @@ has_toc: true
 
 > 本文的原始 markdown 可以[點此存取](https://raw.githubusercontent.com/vChewing/vChewing.github.io/refs/heads/main/manual/dualpinSchemaEditor.md)，以便使用者轉交給各種 AI 服務代為閱讀講解。
 
-本文對應至少唯音輸入法 5.2.3 版。文中所述之編輯器由「偏好設定 → 鍵盤設定」頁面的「雙拼方案」區塊按「**編輯方案…**」開啟，以可捲動之 group-styled form sheet 呈現，底部固定 pane 左側為狀態列、右側依序為「存檔」「匯出方案檔…」「還原」「關閉」四鈕（trailing-aligned，關閉等價於 Esc 並放棄未存檔草稿）；SwiftUI 偏好設定介面需 macOS 14 以上，舊版 AppKit 介面的同名區塊外觀不同、**功能一致**。
+本文對應至少唯音輸入法 5.2.4 版。文中所述之編輯器由「偏好設定 → 鍵盤設定」頁面的「雙拼方案」區塊按「**編輯方案…**」開啟，以可捲動之 group-styled form sheet 呈現，底部固定 pane 左側為狀態列、右側依序為「存檔」「匯出方案檔…」「還原」「關閉」四鈕（trailing-aligned，關閉等價於 Esc 並放棄未存檔草稿）；SwiftUI 偏好設定介面需 macOS 14 以上，舊版 AppKit 介面的同名區塊外觀不同、**功能一致**。
 
 - [雙拼方案編輯器](#雙拼方案編輯器)
 	- [雙拼與本編輯器](#雙拼與本編輯器)
