@@ -4,11 +4,11 @@ sort: 5
 has_toc: true
 permalink: /TechnicalWhitePaper-AIWritten.html
 ---
-# 與小麥對比的技術白皮書-機器稿 (v5.2.4)
+# 與小麥對比的技術白皮書-機器稿 (v5.2.5)
 
-# 唯音 v5.2.4 與小麥注音 v3.1.1：技術白皮書（重構版）
+# 唯音 v5.2.5 與小麥注音 v3.1.1：技術白皮書（重構版）
 
-> 資料截取日期：2026-12-26。小麥注音側依 v3.1.1（2026-09 版）、唯音側依 v5.2.4（2026-12-26 發行）整理。除非另行註明，以下內容係依本倉庫與 `mcbopomofo`、`vChewing-macOS` 專案主分支（main）狀態整理。
+> 資料截取日期：2026-12-27。小麥注音側依 v3.1.1（2026-09 版）、唯音側依 v5.2.5（2026-12-27 發行）整理。除非另行註明，以下內容係依本倉庫與 `mcbopomofo`、`vChewing-macOS` 專案主分支（main）狀態整理。
 
 > **比較範圍（2026-11-17 增註）：** 本文小麥注音側以官方主倉庫 `openvanilla/McBopomofo` 的正式發行版為準（v3.1.1）；fork、未合併 PR 與實驗分支不列入正文，僅在「附錄：非主倉庫的 Swift 化實驗」一節追蹤。完整說明見手工稿的「比較範圍」註。
 
@@ -125,6 +125,7 @@ permalink: /TechnicalWhitePaper-AIWritten.html
 - **2026-10-14 — 4.9.0**：新增雙拼（Dualpin）打字支援（自家「Arimitsu」雙拼轉譯模組，以有序兩碼鎖定唯一漢語拼音讀音）與可自行定義方案之「雙拼方案編輯器」，官網另提供現成的方案 JSON 資料；修復漸退記憶模組之記憶量失控（打字越久越遲鈍）與「已汰除／已淡出之記憶於下次啟動復活」兩樁故障；成功施加聲調覆寫時，於工具提示末尾追註此時已施加的新聲調。
 - **2026-10-15 — 4.9.1**：雙拼尚未配對成碼時遇到非碼鍵之處理比照全拼；敲入不可能開啟任何碼之首鍵時當場示警並丟棄；客體端組字區不再先清空再重建；選字窗在螢幕底端時之位置避讓更準確；修復浮動組字窗與 Mozilla 軟體部分輸入框之相容性缺陷。
 - **2026-10-21 — 4.9.2**：修復 Shift 鍵偶發切換不了中英、事後按鍵仍以英文原樣送出之故障（打字會話副本改由至多四份之會話池按輸入控制器配發，並於每次事件把該副本之客體指回當下客體）；修復注音狂打模式下刪除未完成讀音時漢語拼音工具提示殘留之故障。
+- **2026-12-27 — 5.2.5**：DOTF、SJTL、PKSM 解碼器改以 Accelerate 加速，SJTL／PKSM 長前文共用前綴 KV 快取（Apple M4 實測，候選排序不變）；「DOTF 設定」新增組句重排模型跨繁簡字體轉換模式（原模型為繁體／簡體）並自動沿用舊設定；Hotenka 繁簡轉換引擎升級至 v2.1.1（單趟 UTF-8 掃描與前綴索引）；修復新安裝時關聯詞語範本檔為空檔之故障；例行語彙與複元圖資料更新。
 - **2026-12-26 — 5.2.4**：修復 PKG 格式安裝包安裝後無法使用 DOTF 組句重排之故障（簽章方法失誤令內嵌重排引擎無法正常啟動；改採由內而外重簽巢狀程式碼）；自 App-Bundle 安裝包移除正式簽章版本不需要的沙箱權能（`disable-library-validation`）；例行語彙與複元圖資料更新。
 - **2026-12-25 — 5.2.3**：修復狂打 DOTF 組句重排追加新鍵改變統計切段時之尾端錯詞（「會因為」得「惠音未」），改採經驗證的新統計路徑重新切段；補強 `setMarkedText` 去重快取的客體身分、替換範圍、標記範圍與派送世代驗證，避免自行清除標記文字的客體之組字區與輸入法狀態脫鉤；例行語彙與複元圖資料更新。
 - **2026-12-24 — 5.2.2**：雙拼方案編輯器補齊方案定義檔之全部欄位編輯（多語言標題、逐音節零聲母表、保留鍵攔截、自動斷詞政策、詞幹覆寫、別名碼、已知無碼詞幹），並改以可捲動的 sheet 開啟；修復狂打模式下 DOTF 組句重排（尾端合併、世代失效、前方讀音閘門、候選預覽還原）與浮動組字窗（PCB）組字區溢出裁切；英文介面「零聲母」用語統一為 null-onset；例行語彙與複元圖資料更新。
@@ -153,7 +154,7 @@ permalink: /TechnicalWhitePaper-AIWritten.html
 | 專案 | 主要語言 | 核心維運者 | 目標系統 | 授權 | 定位 |
 | -- | -- | -- | -- | -- | -- |
 | 小麥注音 (McBopomofo) 3.1.1 | Objective-C++, C++17/20, Swift | OpenVanilla 核心團隊 | macOS 13+ | MIT | Formosa::Gramambular2／Formosa::Mandarin 實作、強調穩健與開源協作 |
-| 唯音 (vChewing) 5.2.4 | Swift 5.9+, 極少量 ObjC | Shiki Suen 等 | 主流版 macOS 12+；Aqua 紀念版支援 10.9 | MulanPSL-2.0（先鋒引擎模組群採 LGPLv3） | Swift 原生化注音輸入法、專注安全與模組擴展 |
+| 唯音 (vChewing) 5.2.5 | Swift 5.9+, 極少量 ObjC | Shiki Suen 等 | 主流版 macOS 12+；Aqua 紀念版支援 10.9 | MulanPSL-2.0（先鋒引擎模組群採 LGPLv3） | Swift 原生化注音輸入法、專注安全與模組擴展 |
 
 ### 名詞釐清（摘要）
 
@@ -166,7 +167,7 @@ permalink: /TechnicalWhitePaper-AIWritten.html
 
 ### 模組對照（概要）
 
-| 面向 | 小麥注音 3.1.1 | 唯音 5.2.4 | 來源參考 |
+| 面向 | 小麥注音 3.1.1 | 唯音 5.2.5 | 來源參考 |
 | -- | -- | -- | -- |
 | 輸入訊號 | `KeyHandler` (Objective-C++) + `KeyHandlerInput` (Swift struct) | `InputHandler` (Swift) 直接擴展 `NSEvent` / `KBEvent` | `mcbopomofo/Source/KeyHandler.mm`；`vChewing_OSNeutral_LibVanguard/Sources/LibVanguard/InputHandler/InputHandler_Handle*.swift` |
 | 態械 | `InputState` 類別階層（NSObject） | `IMEState` / `IMEStateData` 單一 struct + protocol | `mcbopomofo/Source/InputState.swift`；`vChewing_OSNeutral_LibVanguard/Sources/LibVanguard/Session/IMEState.swift` |
@@ -217,14 +218,16 @@ permalink: /TechnicalWhitePaper-AIWritten.html
 v5.2.0 起，唯音新增 DOTF（Decoder-only transformer）組句重排特性：Homa 組句引擎會先給出評分最高的數條組句候選（N-best；預設候選上限 8，可由 manifest 調整），再由 DOTF 模型依游標前文重新評分、選出最自然的組句。模型與 manifest 須由使用者自行準備，不內建、不下載，也不經網路傳送資料。manifest 須與目前使用中的核心辭典相符，可由「偏好設定 → DOTF 設定」匯入，或手動置於 App 容器之 `Application Support/vChewingImportedDOTFData` 後重新啟動 App。
 
 - DOTF 只對組句引擎給出的候選組句重新評分、從中擇優；不生成新候選，也不改寫候選文字。模型不可用或推論失敗時，照常使用原本的組句結果。
-- 可於設定頁調整建議有效度（10%–100%，預設 100%）、限制生效的繁簡輸入模式、停用特定客體 App，並可重置設定。
+- 可於設定頁調整建議有效度（10%–100%，預設 100%）、組句重排模型的繁簡模式與轉換、停用特定客體 App，並可重置設定。
+- 繁簡模式與轉換（v5.2.5 起）：可選「不刻意指定」（兩模式皆啟用且不轉換）、「僅對繁體中文模式生效」、「僅對簡體中文模式生效」，或「原模型為繁體（簡體模式先轉繁體）」、「原模型為簡體（繁體模式先轉簡體）」；後兩者於兩模式皆啟用，並在模型不支援的輸入模式下先將前文與候選文字轉成模型所用字體再送交模型。跨字體轉換僅作用於送交模型的文字，不改動顯示、選字或遞交文字；轉換可能令異體字或繁簡同形詞合併，使候選分數相同。舊「限制組句重排模型的生效模式」之設定值會自動沿用。
+- 效能（v5.2.5 起）：三種解碼器（DOTF、SJTL、PKSM）改以 Accelerate 加速，長前文之 SJTL／PKSM 另共用前綴 KV 快取：dev302 語料上 DOTF 平均 78.23→3.15 ms、SJTL 593.62→54.26 ms、PKSM 872.48→52.28 ms；長前文 30 案 SJTL 287.92→91.77 ms、PKSM 265.93→87.61 ms（皆 Apple M4 實測），候選排序結果不變。
 - 推論由同捆的 `reranker` 衛星子行程承擔，與輸入法本體以 STDIO-MCP 通訊；模型運算不佔輸入法本體的記憶體，也不因其運算負擔卡死輸入法。對使用者自訂詞、英數、網址等保護、逐語言段重排、交易式 overlay 套用、逾時與斷路器均由宿主管理；啟用後會於背景預熱後端。
 - 「DOTF 診斷」視窗顯示目前工作階段的結果、失敗原因、計數、延遲分佈、斷路器與最近事件；不記錄前文原文。
 - 重排特性亦與 macOS 10.9 系統相容；實際可用性取決於使用者電腦的硬體效能。
 
 ## 功能矩陣（節選）
 
-| 功能 | 小麥注音 3.1.1 | 唯音 5.2.4 | 備註 |
+| 功能 | 小麥注音 3.1.1 | 唯音 5.2.5 | 備註 |
 | -- | -- | -- | -- |
 | DOTF 組句重排 | ✖️ | ✅（5.2.0+）可自備模型與 manifest，將組句引擎給出的數條高分組句候選交由 DOTF 依前文重新評分、擇優；預設關閉 | 只重排組句候選；不內建或下載模型，不經網路傳送資料 |
 | 注音排列 | 大千傳統、倚天傳統、IBM、許氏、倚天 26 | 上述＋神通、精業、偽精業、酷音大千 26、星光、劉氏 | 唯音動態排列可因模式調整鍵位 |
@@ -256,7 +259,7 @@ v5.2.0 起，唯音新增 DOTF（Decoder-only transformer）組句重排特性�
 
 這是兩者之間一項結構性的差異：**小麥注音沒有對應物**。
 
-| 面向 | 小麥注音 3.1.1 | 唯音 5.2.4 |
+| 面向 | 小麥注音 3.1.1 | 唯音 5.2.5 |
 | -- | -- | -- |
 | 新手配置嚮導 | 無 | 「唯音輸入法配置助手」：內建之網頁式分支問卷，最少四頁即可產生一組現成配置 |
 | 設定的可攜性 | 依賴系統偏好檔，未提供交換格式 | 偏好設定可整份匯出／匯入為 JSON；助手產出的「配置包」為該格式之超集 |
@@ -332,15 +335,16 @@ v5.2.0 起，唯音新增 DOTF（Decoder-only transformer）組句重排特性�
 
 ## 建議引用格式
 
-- APA：vChewing 專案團隊（2026）。《唯音輸入法技術白皮書（重構版）》版本 5.2.4。取自 https://vchewing.github.io/TechnicalWhitePaper-AIWritten.html
-- MLA：vChewing Project Team. *vChewing Input Method Technical Whitepaper (Rewritten)*. Version 5.2.4, 2026. Web. https://vchewing.github.io/TechnicalWhitePaper-AIWritten.html
-- Chicago：vChewing Project Team. 2026. *vChewing Input Method Technical Whitepaper (Rewritten)*. Version 5.2.4. Accessed YYYY-MM-DD. https://vchewing.github.io/TechnicalWhitePaper-AIWritten.html
+- APA：vChewing 專案團隊（2026）。《唯音輸入法技術白皮書（重構版）》版本 5.2.5。取自 https://vchewing.github.io/TechnicalWhitePaper-AIWritten.html
+- MLA：vChewing Project Team. *vChewing Input Method Technical Whitepaper (Rewritten)*. Version 5.2.5, 2026. Web. https://vchewing.github.io/TechnicalWhitePaper-AIWritten.html
+- Chicago：vChewing Project Team. 2026. *vChewing Input Method Technical Whitepaper (Rewritten)*. Version 5.2.5. Accessed YYYY-MM-DD. https://vchewing.github.io/TechnicalWhitePaper-AIWritten.html
 
 ## 版本註記
 
+- 2026-12-27：5.2.5 加速 DOTF 三解碼器與長前文前綴快取、新增跨繁簡字體轉換模式、修復關聯詞語範本查找；同步正文版本標記與引用。
 - 2026-12-26：5.2.4 修復 PKG 安裝後 DOTF 無法啟動與 App-Bundle 安裝器多餘沙箱權能；同步正文版本標記與引用。
 - 2026-12-25：5.2.3 修復狂打 DOTF 追加新鍵尾端重切與標記文字去重驗證；同步正文版本標記與引用。
 - 2026-12-24：5.2.2 補齊雙拼方案編輯器之全欄位編輯，並修復狂打 DOTF 組句重排與 PCB 溢出；同步正文版本標記與引用。
 - 2026-12-22：5.2.1 新增首道雙拼與 `nullOnset.explicit`；同步正文版本標記與引用。
 - 2026-11-17：新增「比較範圍」註與「非主倉庫的 Swift 化實驗」附錄；正文的官方對照未變。
-- 本白皮書為 `TechnicalWhitePaper.md` 的重構版，以資訊架構重整、聚焦關鍵差異與安全模型。原始文檔保留作為歷史背景與細部敘述參考。適用版本：vChewing 5.2.4；小麥注音側對照 v3.1.1（2026-09 版）。
+- 本白皮書為 `TechnicalWhitePaper.md` 的重構版，以資訊架構重整、聚焦關鍵差異與安全模型。原始文檔保留作為歷史背景與細部敘述參考。適用版本：vChewing 5.2.5；小麥注音側對照 v3.1.1（2026-09 版）。
