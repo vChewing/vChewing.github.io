@@ -13,7 +13,7 @@ hide_breadcrumbs: true
 
 | 下載地點 | 更新履歷 | 程式碼倉庫 | 版本＆日期 |
 |----|----|----|----|
-| [GitHub](https://github.com/vChewing/vChewing-macOS/releases)<br >[Gitee](https://gitee.com/vChewing/vChewing-macOS/releases) | [GitHub](https://github.com/vChewing/vChewing-macOS/wiki/%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B7)<br >[敝站](./ReleaseNotes.md) | [GitHub](https://github.com/vChewing/vChewing-macOS/), [Gitee](https://gitee.com/vChewing/vChewing-macOS/),<br />[Homebrew Cask](https://github.com/windwords/homebrew-vchewing) | 5.2.5 GM<br />(Dec 27, 2026) |
+| [GitHub](https://github.com/vChewing/vChewing-macOS/releases)<br >[Gitee](https://gitee.com/vChewing/vChewing-macOS/releases) | [GitHub](https://github.com/vChewing/vChewing-macOS/wiki/%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B7)<br >[敝站](./ReleaseNotes.md) | [GitHub](https://github.com/vChewing/vChewing-macOS/), [Gitee](https://gitee.com/vChewing/vChewing-macOS/),<br />[Homebrew Cask](https://github.com/windwords/homebrew-vchewing) | 5.2.6 GM<br />(Jan 1, 2027) |
 
 > 嫌偏好設定選項太多？試試「[配置助手](./assistant/)」，只需要最少四步就可以搞定輸入法配置。
 
@@ -24,6 +24,7 @@ hide_breadcrumbs: true
 
 部分近期主打更新內容概要：
 
+- [5.2.6] 客體管理器新增可自訂的客體相容規則與五項相容特徵，並內建多條可停用的客體相容規則；行為設定新增「Caps Lock 亮燈時的字母大小寫」選項；組句重排模型新增支援 PKSM0003 與 SJTL0007 模型格式；並修復切換視窗時偶發閃退的故障。
 - [5.2.5] 大幅加快了 DOTF 組句重排模型的推論速度；組句重排模型新增繁簡跨模式轉換特性支援；修復了全新安裝時關聯詞語範本檔被建成空檔的故障。
 - [5.2.4] 修復了 PKG 格式的安裝包安裝完畢後無法使用 DOTF 功能的故障；移除了某個用不到的沙箱權能。
 - [5.2.3] 修復了狂打模式下 DOTF 組句重排追加新鍵時可能把尾端鎖成錯詞的故障，以及部分客體 App 的內文組字區因重複派送去重而與輸入法狀態脫鉤的故障。
